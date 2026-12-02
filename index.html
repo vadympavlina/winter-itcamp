@@ -105,6 +105,27 @@ section.panel{animation:fade .18s ease-out}
 .sec.short{background:var(--ice)}
 .sec.short pre{margin:0;font:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap}
 .script .acts,.pic .acts{flex-wrap:wrap}
+.tools-head{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px}
+.day{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px}
+.day-top{display:flex;gap:12px;justify-content:space-between;align-items:center;background:var(--ice);padding:14px 20px}
+.day-top h3{margin:0;font-size:19px;line-height:1.3}
+.day-top h3 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lsn{padding:18px 20px;border-top:1px solid var(--line)}
+.lsn-h{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lsn-h h4{margin:0;font-size:16px;color:var(--navy)}
+.lsn .note{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.t-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.t-name{font-weight:700;font-size:16px;color:var(--text);text-decoration:none}
+a.t-name{color:var(--navy);border-bottom:2px solid var(--line)}
+a.t-name:hover{border-bottom-color:var(--navy)}
+.tool p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.main{background:var(--navy);color:#fff}
+.chip.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.chip.backup{background:#fff6dc;color:#7a5200;border:1px solid #efd48a}
+.chip.extra{background:var(--ice);color:var(--muted);border:1px solid var(--line)}
 .btn.mini{min-height:32px;padding:0 12px;font-size:13px;border-width:1px;flex:none}
 .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
 footer{background:var(--ice);color:var(--muted);font-size:13px}
@@ -114,7 +135,9 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
   nav.main button{padding:0 14px}
     .card img{width:96px}
   .script-top .acts .btn,.pic .acts .btn,.card .acts .btn{flex:1 1 130px}
-  .script-top,.sec{padding-left:14px;padding-right:14px}
+  .script-top,.sec,.day-top,.lsn{padding-left:14px;padding-right:14px}
+  .day-top{flex-wrap:wrap}
+  .tools-head .tabs,.tools-head .btn{width:100%}
   .item{padding-left:4px;padding-right:4px}
   header img{height:64px}
   .drive .btn{width:100%}
@@ -152,7 +175,8 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 
 <nav class="main" aria-label="Розділи"><div class="wrap" role="tablist">
   <button role="tab" data-sec="lessons" aria-selected="true">Уроки</button>
-  <button role="tab" data-sec="programs" aria-selected="false" hidden>Програми</button>
+  <button role="tab" data-sec="tools" aria-selected="false" hidden>Програми</button>
+  <button role="tab" data-sec="programs" aria-selected="false" hidden>План навчання</button>
   <button role="tab" data-sec="photo" aria-selected="false" hidden>Фото</button>
   <button role="tab" data-sec="scripts" aria-selected="false" hidden>Скрипти</button>
 </div></nav>
@@ -167,6 +191,12 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     <input id="q" type="search" placeholder="Пошук уроку" aria-label="Пошук уроку">
   </div>
   <ol id="list" class="list"></ol>
+  </section>
+
+  <section class="panel" id="sec-tools" hidden>
+    <div class="tools-head"><div class="tabs" role="group" aria-label="Вікова група" id="tools-tabs"></div>
+      <button class="btn sm" type="button" id="tools-copy-all"><span>Копіювати весь список</span></button></div>
+    <div id="tools-list"></div>
   </section>
 
   <section class="panel" id="sec-programs" hidden><div class="cards" id="programs-list"></div></section>
@@ -261,6 +291,48 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     });
   }
 
+  /* ---------- програми по днях ---------- */
+  var ROLE={main:["Основна","Основні"],alt:["Альтернатива","Альтернативи"],backup:["Запасний варіант","Запасний варіант"],extra:["Додатково","Додатково"]};
+  var ROLE_ORDER=["main","alt","backup","extra"];
+  function sortTools(a){return a.map(function(t,i){return [t,i]}).sort(function(x,y){return (ROLE_ORDER.indexOf(x[0].role)-ROLE_ORDER.indexOf(y[0].role))||(x[1]-y[1])}).map(function(x){return x[0]})}
+  function toolLine(t){return "• "+t.name+" ("+ROLE[t.role][0].toLowerCase()+") — "+t.what+(t.url?"\n  "+t.url:"")}
+  function lessonTxt(l){return "Заняття "+l.n+". "+l.title+"\n"+(l.note?l.note+"\n":"")+sortTools(l.tools).map(toolLine).join("\n")}
+  function dayTxt(d){return "ДЕНЬ "+d.day+" — "+d.title+"\n\n"+d.lessons.map(lessonTxt).join("\n\n")}
+  function ageTxt(a){return "Програми на уроках · "+ageLabel(a.age)+"\n\n"+a.days.map(dayTxt).join("\n\n\n")}
+  if((M.tools||[]).length){
+    show("tools");
+    var tAge=M.tools[0].age, tbox=document.getElementById("tools-list"), ttabs=document.getElementById("tools-tabs");
+    ttabs.innerHTML=M.tools.map(function(a){return '<button class="tab" type="button" data-age="'+a.age+'" aria-pressed="'+(a.age===tAge)+'">'+esc(ageLabel(a.age))+'</button>'}).join("");
+    function curTools(){return M.tools.filter(function(a){return a.age===tAge})[0]}
+    function toolHtml(t){
+      var name=t.url?'<a class="t-name" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="Відкрити сайт у новій вкладці">'+esc(t.name)+' ↗</a>':'<span class="t-name">'+esc(t.name)+'</span>';
+      return '<li class="tool"><div class="t-head">'+name+'<span class="chip '+t.role+'">'+ROLE[t.role][0]+'</span></div><p>'+esc(t.what)+'</p></li>';
+    }
+    function renderTools(){
+      var a=curTools();
+      ttabs.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.age===tAge)});
+      document.querySelector("#tools-copy-all span").textContent="Копіювати весь список ("+ageLabel(a.age).replace(" років","")+")";
+      tbox.innerHTML=a.days.map(function(d,di){
+        return '<article class="day"><div class="day-top"><h3><small>День '+d.day+'</small>'+esc(d.title)+'</h3>'+
+          '<button class="btn line sm" type="button" data-cd="'+di+'"><span>Копіювати день</span></button></div>'+
+          d.lessons.map(function(l,li){
+            return '<section class="lsn"><div class="lsn-h"><h4>Заняття '+l.n+'. '+esc(l.title)+'</h4>'+
+              '<button class="btn line mini" type="button" data-cl="'+di+':'+li+'"><span>Копіювати</span></button></div>'+
+              (l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
+              '<ul class="tl">'+sortTools(l.tools).map(toolHtml).join("")+'</ul></section>';
+          }).join("")+'</article>';
+      }).join("");
+    }
+    ttabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;tAge=b.dataset.age;renderTools()});
+    document.getElementById("tools-copy-all").addEventListener("click",function(e){copyText(ageTxt(curTools()),e.currentTarget)});
+    tbox.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;var a=curTools();
+      if(b.dataset.cd!==undefined)copyText(dayTxt(a.days[+b.dataset.cd]),b);
+      else if(b.dataset.cl!==undefined){var p=b.dataset.cl.split(":");copyText(lessonTxt(a.days[+p[0]].lessons[+p[1]]),b)}
+    });
+    renderTools();
+  }
+
   function lineText(l){return (l.h?l.h+" ":"")+l.t}
   function blockText(b){return b.title+"\n"+b.lines.map(lineText).join("\n")}
   function fullText(x){return x.name+"\n\n"+x.facts.map(function(f){return f[0]+": "+f[1]}).join("\n")+"\n\n"+x.blocks.map(blockText).join("\n\n")+"\n\nКоротке повідомлення\n"+x.short}
@@ -297,10 +369,11 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     renderScript();
   }
   /* ---------- перемикання розділів ---------- */
-  var secs=["lessons","programs","photo","scripts"], sec="lessons";
+  var secs=["lessons","tools","programs","photo","scripts"], sec="lessons";
   var navBtns=document.querySelectorAll("nav.main [data-sec]");
   function curAge(){
     if(sec==="lessons"){var t=document.querySelector("#sec-lessons .tab[aria-pressed='true']");return t?t.dataset.age:""}
+    if(sec==="tools"){var t3=document.querySelector("#tools-tabs .tab[aria-pressed='true']");return t3?t3.dataset.age:""}
     if(sec==="scripts"){var t2=document.querySelector("#script-tabs .tab[aria-pressed='true']");return t2?M.scripts[+t2.dataset.i].age:""}
     return "";
   }
@@ -320,6 +393,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     setSection(id);
     if(a){
       var t=id==="lessons"?document.querySelector('#sec-lessons .tab[data-age="'+a+'"]'):null;
+      if(id==="tools")t=document.querySelector('#tools-tabs .tab[data-age="'+a+'"]');
       if(id==="scripts"){var i=(M.scripts||[]).findIndex(function(x){return x.age===a});if(i>-1)t=document.querySelector('#script-tabs .tab[data-i="'+i+'"]')}
       if(t){t.click();writeHash()}
     }

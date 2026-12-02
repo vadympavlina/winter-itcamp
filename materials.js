@@ -263,5 +263,526 @@ window.MATERIALS = {
    "title": "Зимовий ІТ-табір",
    "file": "materials/photo/Зимовий ІТ-табір.jpg"
   }
+ ],
+ "tools": [
+  {
+   "age": "6-8",
+   "days": [
+    {
+     "day": 1,
+     "title": "Пухнасті історії — Малюємо мишкою",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Народження пухнастого героя",
+       "tools": [
+        {
+         "name": "Quick, Draw!",
+         "role": "main",
+         "what": "Розминка: разом виконують раунд швидкого малювання й обговорюють прості форми.",
+         "url": "https://quickdraw.withgoogle.com/"
+        },
+        {
+         "name": "AutoDraw",
+         "role": "main",
+         "what": "Малюють героя з простих форм, обирають підказки програми, домальовують шарф або шапку, заливають кольором і зберігають PNG.",
+         "url": "https://www.autodraw.com/"
+        },
+        {
+         "name": "Kleki",
+         "role": "alt",
+         "what": "Малювання пензлем і заливка; без автоматичних підказок.",
+         "url": "https://kleki.com/"
+        },
+        {
+         "name": "Sketchpad",
+         "role": "alt",
+         "what": "Онлайн-редактор для малювання від руки; без автоматичних підказок.",
+         "url": "https://sketch.io/sketchpad/"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Афіша мого мультфільму",
+       "tools": [
+        {
+         "name": "Adobe Express",
+         "role": "main",
+         "what": "Створюють вертикальну афішу: додають PNG героя, пишуть назву, додають сніжинки й зберігають PNG.",
+         "url": "https://www.adobe.com/express/"
+        },
+        {
+         "name": "Canva",
+         "role": "alt",
+         "what": "Та сама афіша в іншому редакторі; може знадобитися обліковий запис.",
+         "url": "https://www.canva.com/"
+        },
+        {
+         "name": "VistaCreate",
+         "role": "alt",
+         "what": "Та сама афіша в іншому редакторі; шаблони й інтерфейс відрізняються.",
+         "url": "https://create.vista.com/"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Пригода починається!",
+       "tools": [
+        {
+         "name": "Adobe Express",
+         "role": "main",
+         "what": "Збирають мінікомікс із трьох кадрів: початок, пригода, фінал, з короткими підписами.",
+         "url": "https://www.adobe.com/express/"
+        },
+        {
+         "name": "Google Slides",
+         "role": "alt",
+         "what": "Три кадри як три слайди: дублюють слайд, додають героя та підпис, зберігають як PDF.",
+         "url": "https://slides.google.com/"
+        },
+        {
+         "name": "Canva",
+         "role": "alt",
+         "what": "Три кадри в одному макеті.",
+         "url": "https://www.canva.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 2,
+     "title": "Пухнастий квест",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Намалюй героя своєї гри",
+       "note": "Оберіть один редактор гри на весь день: GDevelop або Construct 3.",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Створюють об’єкт Sprite «Hero» і малюють героя у вбудованому редакторі зображень (прозоре тло, силует, мордочка, аксесуар), перевіряють у Preview.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Construct 3",
+         "role": "main",
+         "what": "Те саме в Construct 3: спрайт Hero, малювання у вбудованому редакторі зображень, перевірка в Preview.",
+         "url": "https://editor.construct.net/"
+        },
+        {
+         "name": "Готові спрайти — Google Drive",
+         "role": "extra",
+         "what": "Папка з готовими спрайтами, якщо дитині складно малювати.",
+         "url": "https://drive.google.com/drive/folders/1z8c7CPm5wZWW_uuydt9IPq0-ExJasXQU?usp=sharing"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Оживи свого пухнастика!",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Герой отримує поведінку Platformer character, земля — Platform; ставлять три сніжинки й лічильник Score, зіткнення видаляє сніжинку.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Construct 3",
+         "role": "main",
+         "what": "Hero — Platform, Ground — Solid; змінна Score, подія зіткнення зі сніжинкою додає очко й видаляє її.",
+         "url": "https://editor.construct.net/"
+        },
+        {
+         "name": "Спрайт-редактор Edvault",
+         "role": "alt",
+         "what": "Малюють сніжинку 16×16 пікселів, експортують PNG і завантажують як об’єкт Flake.",
+         "url": "https://tools.edvault.online/pixel-editor"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Велика снігова пригода",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Будують рівень: крижинка повертає героя на старт, прапорець-фініш показує «Квест пройдено!» після трьох сніжинок; тест гри в парі.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Construct 3",
+         "role": "main",
+         "what": "Ті самі правила через події: Hero + Ice повертає на старт, Hero + Finish і Score = 3 показує повідомлення.",
+         "url": "https://editor.construct.net/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 3,
+     "title": "Створюємо мультфільм",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Відкриваємо мультмайстерню",
+       "note": "Оберіть один анімаційний редактор на весь день.",
+       "tools": [
+        {
+         "name": "Wick Editor",
+         "role": "main",
+         "what": "Проєкт 960 × 540 зі швидкістю 4 кадри/с, шари «Фон» і «Герой»; малюють сцену й героя.",
+         "url": "https://www.wickeditor.com/editor/"
+        },
+        {
+         "name": "Pencil2D",
+         "role": "alt",
+         "what": "Для комп’ютера: потрібна встановлена програма, растровий шар і рамка камери.",
+         "url": "https://www.pencil2d.org/doc/user-manual"
+        },
+        {
+         "name": "FlipaClip",
+         "role": "alt",
+         "what": "Для планшета: проєкт із двома шарами та пробний показ кадрів.",
+         "url": ""
+        },
+        {
+         "name": "Аніматор Edvault",
+         "role": "alt",
+         "what": "Замість Wick Editor: формат 16:9 (960 × 540), шари «Фон» і «Персонаж», ті самі дії.",
+         "url": "https://tools.edvault.online/animator"
+        },
+        {
+         "name": "Вайтборд Edvault",
+         "role": "alt",
+         "what": "Для викладача: додатковий показ на спільному екрані, як малюнок стає мультфільмом.",
+         "url": "https://tools.edvault.online/whiteboard"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Один, два, три — оживи!",
+       "tools": [
+        {
+         "name": "Wick Editor",
+         "role": "main",
+         "what": "Покадрова анімація: цикл із 8 кадрів, Onion Skin, вставка порожніх кадрів, перегляд руху.",
+         "url": "https://www.wickeditor.com/editor/"
+        },
+        {
+         "name": "Аніматор Edvault",
+         "role": "alt",
+         "what": "Кнопка «Копія» для кадрів, рух невеликими кроками, перегляд.",
+         "url": "https://tools.edvault.online/animator"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Прем’єра пухнастих історій",
+       "tools": [
+        {
+         "name": "Chrome Music Lab · Song Maker",
+         "role": "main",
+         "what": "Створюють мелодію героя з чотирьох нот, обирають інструмент і темп, зберігають посилання.",
+         "url": "https://musiclab.chromeexperiments.com/Song-Maker/"
+        },
+        {
+         "name": "BeepBox",
+         "role": "extra",
+         "what": "Додатковий маршрут для музики: чотири ноти, Play, збереження повного посилання з адресного рядка.",
+         "url": "https://www.beepbox.co/"
+        },
+        {
+         "name": "Аніматор Edvault",
+         "role": "alt",
+         "what": "Додають музику з файлу або записують голос до мультфільму.",
+         "url": "https://tools.edvault.online/animator"
+        },
+        {
+         "name": "Голосування Edvault",
+         "role": "alt",
+         "what": "Вибір номінацій мультфестивалю («Виразний рух», «Упізнаваний герой», «Мелодія зимового настрою»).",
+         "url": "https://tools.edvault.online/vote"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "age": "9-14",
+   "days": [
+    {
+     "day": 1,
+     "title": "Створи свою олімпійську збірну",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Народження чемпіонів",
+       "note": "Оберіть один редактор макетів на весь день.",
+       "tools": [
+        {
+         "name": "Adobe Express",
+         "role": "main",
+         "what": "Збирають квадратний логотип 1000 × 1000: основа-щит або коло, голова пінгвіна, назва, спортивна деталь; зберігають проєкт і PNG.",
+         "url": "https://www.adobe.com/express/"
+        },
+        {
+         "name": "Canva / VistaCreate",
+         "role": "alt",
+         "what": "Той самий логотип в іншому редакторі: основа через Elements/Objects, малюнок через Uploads, назва через Text.",
+         "url": "https://www.canva.com/"
+        },
+        {
+         "name": "PowerPoint / Google Slides",
+         "role": "backup",
+         "what": "Той самий логотип з фігур, тексту й зображень.",
+         "url": "https://slides.google.com/"
+        },
+        {
+         "name": "Вайтборд Edvault",
+         "role": "alt",
+         "what": "Швидкий ескіз талісмана та обговорення трьох варіантів логотипа.",
+         "url": "https://tools.edvault.online/whiteboard"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Дизайн олімпійської команди",
+       "tools": [
+        {
+         "name": "Adobe Express",
+         "role": "main",
+         "what": "Прапор 1200 × 800: смуги або діагональ, логотип із першого заняття, назва й девіз; той самий шрифт, що в логотипі.",
+         "url": "https://www.adobe.com/express/"
+        },
+        {
+         "name": "Canva / VistaCreate",
+         "role": "alt",
+         "what": "Той самий прапор на тому самому макеті.",
+         "url": "https://www.canva.com/"
+        },
+        {
+         "name": "PowerPoint / Google Slides",
+         "role": "backup",
+         "what": "Слайд-прапор зі смуг-фігур, логотипа та текстових полів.",
+         "url": "https://slides.google.com/"
+        },
+        {
+         "name": "Кольори Edvault",
+         "role": "alt",
+         "what": "Добір палітри та перевірка контрасту тексту.",
+         "url": "https://tools.edvault.online/color-tool"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Афіша великих ІТ-ігор",
+       "tools": [
+        {
+         "name": "Adobe Express",
+         "role": "main",
+         "what": "Вертикальна афіша 1000 × 1500: заголовок «ЗИМОВІ ІТ-ІГРИ», талісман, логотип, назва й девіз; перевірка читабельності.",
+         "url": "https://www.adobe.com/express/"
+        },
+        {
+         "name": "Canva / VistaCreate",
+         "role": "alt",
+         "what": "Та сама афіша в іншому редакторі.",
+         "url": "https://www.canva.com/"
+        },
+        {
+         "name": "PowerPoint / Google Slides",
+         "role": "backup",
+         "what": "Афіша на вертикальному слайді.",
+         "url": "https://slides.google.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 2,
+     "title": "Гра чемпіонів",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Побудуй арену чемпіонів",
+       "note": "Основний редактор гри — GDevelop, альтернативний — Construct 3. Оберіть один для групи.",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Спрайт Hero з поведінкою Platformer character, Ground — Platform; будують платформи та перевіряють стрибок у Preview.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Piskel",
+         "role": "main",
+         "what": "Малюють спрайт пінгвіна на прозорому тлі (овал тіла, живіт, лапи, кольорові окуляри) і зберігають PNG.",
+         "url": "https://www.piskelapp.com/"
+        },
+        {
+         "name": "Готові спрайти — Google Drive",
+         "role": "extra",
+         "what": "Папка з готовими спрайтами для гри.",
+         "url": "https://drive.google.com/drive/folders/1F8RhjYXylR3mg-WyHU9y2cGHXaxO3dLz?usp=sharing"
+        },
+        {
+         "name": "Construct 3",
+         "role": "alt",
+         "what": "Замість GDevelop: Hero — Platform, Ground — Solid, той самий результат.",
+         "url": "https://editor.construct.net/"
+        },
+        {
+         "name": "Спрайт-редактор Edvault",
+         "role": "alt",
+         "what": "Замість Piskel: малювання спрайта героя й експорт у PNG.",
+         "url": "https://tools.edvault.online/pixel-editor"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Перешкоди, швидкість і бонуси",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Змінні Score і State, п’ять зірок (Collision + Delete the object), текст «Бонуси x / 5», крижинка перезапускає спробу.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Construct 3",
+         "role": "alt",
+         "what": "Глобальні змінні, події зіткнення, System → Restart layout.",
+         "url": "https://editor.construct.net/"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Великий турнір ІТ-олімпіади",
+       "tools": [
+        {
+         "name": "GDevelop",
+         "role": "main",
+         "what": "Умова перемоги (Finish + Score = 5), повідомлення «Перемога!», нова спроба клавішею R і кнопкою; тест гри в парі.",
+         "url": "https://editor.gdevelop.io/"
+        },
+        {
+         "name": "Construct 3",
+         "role": "alt",
+         "what": "Ті самі правила через Is overlapping, Keyboard і Mouse.",
+         "url": "https://editor.construct.net/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "day": 3,
+     "title": "Олімпіада у 3D — Арена майбутнього",
+     "lessons": [
+      {
+       "n": 1,
+       "title": "Від малюнка до 3D!",
+       "note": "Основний маршрут — Tinkercad і MagicaVoxel. Оберіть маршрут до приходу дітей.",
+       "tools": [
+        {
+         "name": "Tinkercad",
+         "role": "main",
+         "what": "Клас викладача (код класу, псевдоніми); збирають 3D-пінгвіна з простих фігур, копіюють парні деталі, перевіряють модель з різних боків.",
+         "url": "https://www.tinkercad.com/"
+        },
+        {
+         "name": "MagicaVoxel",
+         "role": "backup",
+         "what": "Якщо Tinkercad недоступний: талісман з вокселів.",
+         "url": "https://ephtracy.github.io/"
+        },
+        {
+         "name": "Вайтборд Edvault",
+         "role": "alt",
+         "what": "Ескіз талісмана перед побудовою.",
+         "url": "https://tools.edvault.online/whiteboard"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "title": "Побудуй арену чемпіонів",
+       "tools": [
+        {
+         "name": "MagicaVoxel",
+         "role": "main",
+         "what": "Воксельна арена 48 × 48 × 24 з заготовки: режими Attach, Erase, Paint, Box; борти, старт, фініш, трибуни; зберігають .vox.",
+         "url": "https://ephtracy.github.io/"
+        },
+        {
+         "name": "Tinkercad",
+         "role": "backup",
+         "what": "Якщо MagicaVoxel не запускається: арена з паралелепіпедів.",
+         "url": "https://www.tinkercad.com/"
+        },
+        {
+         "name": "Вайтборд Edvault",
+         "role": "alt",
+         "what": "План арени згори: старт, фініш, доріжка, трибуни.",
+         "url": "https://tools.edvault.online/whiteboard"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "title": "Кубок переможця",
+       "tools": [
+        {
+         "name": "Tinkercad",
+         "role": "main",
+         "what": "Кубок з основи, постаменту, ніжки й чаші; за бажанням ручки та п’єдестал.",
+         "url": "https://www.tinkercad.com/"
+        },
+        {
+         "name": "PowerPoint / Google Slides",
+         "role": "main",
+         "what": "Одна сторінка для виставки: заголовок і три зображення (талісман, арена, кубок).",
+         "url": "https://slides.google.com/"
+        },
+        {
+         "name": "MagicaVoxel",
+         "role": "backup",
+         "what": "Воксельна версія кубка.",
+         "url": "https://ephtracy.github.io/"
+        },
+        {
+         "name": "Редактор фото Edvault",
+         "role": "alt",
+         "what": "Обрізають знімки та додають підписи «Талісман», «Арена», «Кубок» і назву збірної.",
+         "url": "https://tools.edvault.online/snap-editor"
+        },
+        {
+         "name": "Запис екрана Edvault",
+         "role": "alt",
+         "what": "Додатково: короткий запис обертання моделі на 10–15 секунд (для базового результату достатньо зображень).",
+         "url": "https://tools.edvault.online/screen-recorder"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 };

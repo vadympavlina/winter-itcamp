@@ -7,6 +7,7 @@ lessons/extras.json         додаткові посилання до урок�
 materials/programs          PDF програм (у назві файлу має бути 6-8 або 9-14)
 materials/scripts           scripts.json — текст скриптів продажу (потім python3 scripts/build-docx.py збирає з нього docx)
 materials/photo             фото табору (jpg/png/webp)
+materials/tools/tools.json  програми (сервіси) по днях і заняттях; Edvault завжди role=alt
 """
 import json, re, html
 from pathlib import Path
@@ -76,10 +77,13 @@ if sj.exists():
         x["file"] = rel(f) if f.exists() else ""
         scripts.append(x)
 
+tools_f = root / "materials" / "tools" / "tools.json"
+tools = json.loads(tools_f.read_text(encoding="utf-8")) if tools_f.exists() else []
+
 photos = [{"title": f.stem, "file": rel(f)} for f in listdir("photo", {".jpg", ".jpeg", ".png", ".webp"})]
 
 (root / "materials.js").write_text(
     "// Згенеровано: python3 scripts/update-lessons.py\nwindow.MATERIALS = "
-    + json.dumps({"programs": programs, "scripts": scripts, "photos": photos}, ensure_ascii=False, indent=1) + ";\n",
+    + json.dumps({"programs": programs, "scripts": scripts, "photos": photos, "tools": tools}, ensure_ascii=False, indent=1) + ";\n",
     encoding="utf-8")
-print(f"Готово: уроків {len(lessons)}, програм {len(programs)}, скриптів {len(scripts)}, фото {len(photos)}")
+print(f"Готово: уроків {len(lessons)}, програм {len(programs)}, днів з програмами {sum(len(a["days"]) for a in tools)}, скриптів {len(scripts)}, фото {len(photos)}")
