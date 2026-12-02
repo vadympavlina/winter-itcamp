@@ -110,7 +110,7 @@ section.panel{animation:fade .18s ease-out}
 .day-top{display:flex;gap:12px;justify-content:space-between;align-items:center;background:var(--ice);padding:14px 20px}
 .day-top h3{margin:0;font-size:19px;line-height:1.3}
 .day-top h3 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lsn{padding:18px 20px;border-top:1px solid var(--line)}
+.lsn{padding:18px 20px}
 .lsn-h{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:6px}
 .lsn-h h4{margin:0;font-size:16px;color:var(--navy)}
 .lsn .note{margin:0 0 12px;font-size:14px;color:var(--muted)}
@@ -120,7 +120,10 @@ section.panel{animation:fade .18s ease-out}
 .t-name{font-weight:700;font-size:16px;color:var(--text);text-decoration:none}
 a.t-name{color:var(--navy);border-bottom:2px solid var(--line)}
 a.t-name:hover{border-bottom-color:var(--navy)}
-.tool p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.t-lines{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.t-lines li{font-size:15px;line-height:1.55;color:var(--text)}
+.t-lsn{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.lsn:first-of-type{border-top:0}
 .chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .chip.main{background:var(--navy);color:#fff}
 .chip.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
@@ -292,12 +295,26 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
   }
 
   /* ---------- програми по днях ---------- */
-  var ROLE={main:["Основна","Основні"],alt:["Альтернатива","Альтернативи"],backup:["Запасний варіант","Запасний варіант"],extra:["Додатково","Додатково"]};
+  var ROLE={main:"Основна",alt:"Альтернатива",backup:"Запасний варіант",extra:"Додатково"};
   var ROLE_ORDER=["main","alt","backup","extra"];
-  function sortTools(a){return a.map(function(t,i){return [t,i]}).sort(function(x,y){return (ROLE_ORDER.indexOf(x[0].role)-ROLE_ORDER.indexOf(y[0].role))||(x[1]-y[1])}).map(function(x){return x[0]})}
-  function toolLine(t){return "• "+t.name+" ("+ROLE[t.role][0].toLowerCase()+") — "+t.what+(t.url?"\n  "+t.url:"")}
-  function lessonTxt(l){return "Заняття "+l.n+". "+l.title+"\n"+(l.note?l.note+"\n":"")+sortTools(l.tools).map(toolLine).join("\n")}
-  function dayTxt(d){return "ДЕНЬ "+d.day+" — "+d.title+"\n\n"+d.lessons.map(lessonTxt).join("\n\n")}
+  // Одна й та сама програма (з тією самою роллю) в кількох заняттях дня показується один раз; під нею - що робимо на кожному занятті
+  function groupDay(d){
+    var map={},list=[],notes=[];
+    d.lessons.forEach(function(l){
+      if(l.note&&notes.indexOf(l.note)<0)notes.push(l.note);
+      l.tools.forEach(function(t,i){
+        var k=t.role+"|"+t.name,g=map[k];
+        if(!g){g=map[k]={name:t.name,role:t.role,url:t.url,items:[],ord:list.length};list.push(g)}
+        if(!g.url&&t.url)g.url=t.url;
+        g.items.push({n:l.n,title:l.title,what:t.what});
+      });
+    });
+    list.sort(function(x,y){return (ROLE_ORDER.indexOf(x.role)-ROLE_ORDER.indexOf(y.role))||(x.ord-y.ord)});
+    return {notes:notes,tools:list};
+  }
+  function itemTxt(it,multi){return (multi?"  Заняття "+it.n+" · "+it.title+": ":"  ")+it.what}
+  function toolTxt(t){return "• "+t.name+" ("+ROLE[t.role].toLowerCase()+")"+(t.url?"\n  "+t.url:"")+"\n"+t.items.map(function(it){return itemTxt(it,true)}).join("\n")}
+  function dayTxt(d){var g=groupDay(d);return "ДЕНЬ "+d.day+" — "+d.title+(g.notes.length?"\n"+g.notes.join("\n"):"")+"\n\n"+g.tools.map(toolTxt).join("\n\n")}
   function ageTxt(a){return "Програми на уроках · "+ageLabel(a.age)+"\n\n"+a.days.map(dayTxt).join("\n\n\n")}
   if((M.tools||[]).length){
     show("tools");
@@ -306,29 +323,28 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     function curTools(){return M.tools.filter(function(a){return a.age===tAge})[0]}
     function toolHtml(t){
       var name=t.url?'<a class="t-name" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="Відкрити сайт у новій вкладці">'+esc(t.name)+' ↗</a>':'<span class="t-name">'+esc(t.name)+'</span>';
-      return '<li class="tool"><div class="t-head">'+name+'<span class="chip '+t.role+'">'+ROLE[t.role][0]+'</span></div><p>'+esc(t.what)+'</p></li>';
+      return '<li class="tool"><div class="t-head">'+name+'<span class="chip '+t.role+'">'+ROLE[t.role]+'</span></div>'+
+        '<ul class="t-lines">'+t.items.map(function(it){
+          return '<li>'+'<span class="t-lsn">Заняття '+it.n+' · '+esc(it.title)+'</span>'+esc(it.what)+'</li>';
+        }).join("")+'</ul></li>';
     }
     function renderTools(){
       var a=curTools();
       ttabs.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.age===tAge)});
       document.querySelector("#tools-copy-all span").textContent="Копіювати весь список ("+ageLabel(a.age).replace(" років","")+")";
       tbox.innerHTML=a.days.map(function(d,di){
+        var g=groupDay(d);
         return '<article class="day"><div class="day-top"><h3><small>День '+d.day+'</small>'+esc(d.title)+'</h3>'+
           '<button class="btn line sm" type="button" data-cd="'+di+'"><span>Копіювати день</span></button></div>'+
-          d.lessons.map(function(l,li){
-            return '<section class="lsn"><div class="lsn-h"><h4>Заняття '+l.n+'. '+esc(l.title)+'</h4>'+
-              '<button class="btn line mini" type="button" data-cl="'+di+':'+li+'"><span>Копіювати</span></button></div>'+
-              (l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
-              '<ul class="tl">'+sortTools(l.tools).map(toolHtml).join("")+'</ul></section>';
-          }).join("")+'</article>';
+          '<div class="lsn">'+g.notes.map(function(n){return '<p class="note">'+esc(n)+'</p>'}).join("")+
+          '<ul class="tl">'+g.tools.map(toolHtml).join("")+'</ul></div></article>';
       }).join("");
     }
     ttabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;tAge=b.dataset.age;renderTools()});
     document.getElementById("tools-copy-all").addEventListener("click",function(e){copyText(ageTxt(curTools()),e.currentTarget)});
     tbox.addEventListener("click",function(e){
-      var b=e.target.closest("button");if(!b)return;var a=curTools();
-      if(b.dataset.cd!==undefined)copyText(dayTxt(a.days[+b.dataset.cd]),b);
-      else if(b.dataset.cl!==undefined){var p=b.dataset.cl.split(":");copyText(lessonTxt(a.days[+p[0]].lessons[+p[1]]),b)}
+      var b=e.target.closest("button");if(!b||b.dataset.cd===undefined)return;
+      copyText(dayTxt(curTools().days[+b.dataset.cd]),b);
     });
     renderTools();
   }
