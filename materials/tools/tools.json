@@ -93,7 +93,7 @@
      {
       "n": 1,
       "title": "Намалюй героя своєї гри",
-      "note": "Оберіть один редактор гри на весь день: GDevelop або Construct 3.",
+      "note": "Оберіть один редактор гри для перших двох занять: GDevelop або Construct 3.",
       "tools": [
        {
         "name": "GDevelop",
@@ -122,7 +122,7 @@
        {
         "name": "GDevelop",
         "role": "main",
-        "what": "Герой отримує поведінку Platformer character, земля — Platform; ставлять три сніжинки й лічильник Score, зіткнення видаляє сніжинку.",
+        "what": "Герой отримує поведінку Platformer character, земля — Platform; ставлять три сніжинки й лічильник Score, зіткнення видаляє сніжинку. Будують рівень: крижинка повертає героя на старт, прапорець-фініш показує «Квест пройдено!» після трьох сніжинок; тест гри в парі.",
         "url": "https://editor.gdevelop.io/"
        },
        {
@@ -137,25 +137,21 @@
         "what": "Малюють сніжинку 16×16 пікселів, експортують PNG і завантажують як об’єкт Flake.",
         "url": "https://tools.edvault.online/pixel-editor"
        }
-      ]
+      ],
+      "note": "На останні 10 хвилин залиште фініш і тест у парі."
      },
      {
       "n": 3,
-      "title": "Велика снігова пригода",
+      "title": "Minecraft Education — Сніговий лабіринт",
       "tools": [
        {
-        "name": "GDevelop",
+        "name": "Minecraft Education",
         "role": "main",
-        "what": "Будують рівень: крижинка повертає героя на старт, прапорець-фініш показує «Квест пройдено!» після трьох сніжинок; тест гри в парі.",
-        "url": "https://editor.gdevelop.io/"
-       },
-       {
-        "name": "Construct 3",
-        "role": "main",
-        "what": "Ті самі правила через події: Hero + Ice повертає на старт, Hero + Finish і Score = 3 показує повідомлення.",
-        "url": "https://editor.construct.net/"
+        "what": "Збудують сніговий лабіринт із розвилкою та перевірять, чи друг знайде вихід.",
+        "url": "https://education.minecraft.net/en-us/get-started/download"
        }
-      ]
+      ],
+      "note": "Перевірте вхід з навчальним обліковим записом і доступ до Minecraft Education. Підготуйте кожній дитині плоский світ у творчому режимі без мобів."
      }
     ]
    },
@@ -394,7 +390,7 @@
        {
         "name": "GDevelop",
         "role": "main",
-        "what": "Змінні Score і State, п’ять зірок (Collision + Delete the object), текст «Бонуси x / 5», крижинка перезапускає спробу.",
+        "what": "Змінні Score і State, п’ять зірок (Collision + Delete the object), текст «Бонуси x / 5», крижинка перезапускає спробу. Умова перемоги (Finish + Score = 5), повідомлення «Перемога!», нова спроба клавішею R і кнопкою; тест гри в парі.",
         "url": "https://editor.gdevelop.io/"
        },
        {
@@ -403,25 +399,21 @@
         "what": "Глобальні змінні, події зіткнення, System → Restart layout.",
         "url": "https://editor.construct.net/"
        }
-      ]
+      ],
+      "note": "Залиште 15 хвилин на перемогу, перезапуск і перевірку в парі."
      },
      {
       "n": 3,
-      "title": "Великий турнір ІТ-олімпіади",
+      "title": "Roblox Studio — Крижана смуга перешкод",
       "tools": [
        {
-        "name": "GDevelop",
+        "name": "Roblox Studio",
         "role": "main",
-        "what": "Умова перемоги (Finish + Score = 5), повідомлення «Перемога!», нова спроба клавішею R і кнопкою; тест гри в парі.",
-        "url": "https://editor.gdevelop.io/"
-       },
-       {
-        "name": "Construct 3",
-        "role": "alt",
-        "what": "Ті самі правила через Is overlapping, Keyboard і Mouse.",
-        "url": "https://editor.construct.net/"
+        "what": "Створять у 3D трасу з платформ і перевірять, чи можна дострибнути до фінішу.",
+        "url": "https://create.roblox.com/docs/studio/setup"
        }
-      ]
+      ],
+      "note": "Встановіть Roblox Studio, перевірте вхід і відкрийте шаблон Baseplate зі SpawnLocation. Підготуйте вікна Explorer та Properties."
      }
     ]
    },

@@ -301,7 +301,7 @@ p{font-size:clamp(17px,1.55vw,23px);line-height:1.45;color:#fff;font-weight:800}
     <span class="tag reveal"><svg><use href="#flake"/></svg>Зимовий ІТ-табір · День 2</span>
     <h1 class="frost reveal">Пухнастий <span class="hl">квест</span></h1>
     <p class="reveal">У сніговому лісі загубилися <b class="hl">три сніжинки</b> для зимової кіностудії. Сьогодні ти створиш <b>власну гру</b>, щоб їх знайти!</p>
-    <div class="route reveal"><span><b>1</b>Малюємо героя</span><span><b>2</b>Оживляємо</span><span><b>3</b>Будуємо пригоду</span></div>
+    <div class="route reveal"><span><b>1</b>Малюємо героя</span><span><b>2</b>Оживляємо</span><span><b>3</b>Minecraft Education</span></div>
     <div class="reveal"><button class="btn warm" data-next>Почати квест</button></div>
   </div>
   <div class="flakebox reveal">
@@ -358,7 +358,7 @@ p{font-size:clamp(17px,1.55vw,23px);line-height:1.45;color:#fff;font-weight:800}
     <div class="pad"><div class="keys"><button data-k="left" aria-label="Ліворуч"><svg><use href="#kL"/></svg></button><button data-k="up" aria-label="Стрибок"><svg><use href="#kU"/></svg></button><button data-k="right" aria-label="Праворуч"><svg><use href="#kR"/></svg></button></div><span class="hint">Стрілки на клавіатурі теж працюють</span></div>
   </div>
   <div class="panel">
-    <span class="tag reveal"><svg><use href="#flake"/></svg>Заняття 3</span>
+    <span class="tag reveal"><svg><use href="#flake"/></svg>Заняття 2 · Фінал гри</span>
     <h2 class="frost reveal">Велика снігова <span class="hl">пригода</span></h2>
     <p class="reveal">Додаємо крижинку і фінішний прапорець. Нові правила:</p>
     <div class="ev reveal" data-ev="ice"><div class="w"><small>КОЛИ</small>герой торкнувся крижинки</div><div class="t"><small>ТОДІ</small>герой повертається на старт</div></div>
@@ -387,7 +387,7 @@ p{font-size:clamp(17px,1.55vw,23px);line-height:1.45;color:#fff;font-weight:800}
     </div>
     <div class="say reveal"><span>«Мій герой упізнаваний завдяки…»</span><span>«Коли він торкається…, гра…»</span></div>
   </div>
-</section>
+</section><section class="slide" data-slide="5" style="justify-content:center;overflow:auto"><div style="width:min(90%,980px);margin:auto;padding:8vh 0;color:white;text-shadow:0 2px 6px #10234a"><p class="reveal">Заняття 3 · Сніговий лабіринт</p><h2 class="reveal">Minecraft Education</h2><div class="reveal" style="background:#092954e6;border-left:6px solid #63e5ff;border-radius:14px;padding:1em;margin:.6em 0;font-size:clamp(16px,2vw,30px);line-height:1.3"><b style="color:#63e5ff">1.</b> Поклади зелений блок на старті, а жовтий — на фініші.</div><div class="reveal" style="background:#092954e6;border-left:6px solid #63e5ff;border-radius:14px;padding:1em;margin:.6em 0;font-size:clamp(16px,2vw,30px);line-height:1.3"><b style="color:#63e5ff">2.</b> Побудуй зі снігу коридор із поворотом і одним глухим кутом.</div><div class="reveal" style="background:#092954e6;border-left:6px solid #63e5ff;border-radius:14px;padding:1em;margin:.6em 0;font-size:clamp(16px,2vw,30px);line-height:1.3"><b style="color:#63e5ff">3.</b> Поміняйтеся місцями. Знайди вихід без польоту й руйнування стін.</div></div></section>
 <div class="bye frost" id="bye">Вперед до квесту!</div>
 
 <nav class="ui" aria-label="Слайди">
@@ -552,8 +552,8 @@ $('#go').addEventListener('click',()=>{burst();sfx.chime();gsap.fromTo('#flash',
 
 /* ---------- navigation ---------- */
 const slides=$$('.slide'),N=slides.length;let cur=0,busy=false;
-const ENTER=[s1Enter,()=>{},()=>{games[2].reset(true);games[2].lastInput=-99},()=>{games[3].reset(true);games[3].lastInput=-99},s5Enter];
-const LEAVE=[()=>{},()=>{},()=>{},()=>{},()=>{s5Tl&&s5Tl.kill()}];
+const ENTER=[s1Enter,()=>{},()=>{games[2].reset(true);games[2].lastInput=-99},()=>{games[3].reset(true);games[3].lastInput=-99},s5Enter,()=>{}];
+const LEAVE=[()=>{},()=>{},()=>{},()=>{},()=>{s5Tl&&s5Tl.kill()},()=>{}];
 const dots=$('#dots');for(let i=0;i<N;i++){const b=document.createElement('button');b.innerHTML='<svg><use href="#flake"/></svg>';b.setAttribute('aria-label','Слайд '+(i+1));b.addEventListener('click',()=>goTo(i));dots.appendChild(b)}
 function nav(){$$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;$('#navhint').classList.toggle('on',!!games[cur])}
 function show(i){const el=slides[i];gsap.set(el,{clearProps:'all'});el.classList.add('active');
